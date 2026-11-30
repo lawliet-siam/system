@@ -475,6 +475,9 @@
     .dash-grid{gap:8px;}
   }
 </style>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+<script>pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';</script>
 </head>
 <body>
 
@@ -565,6 +568,9 @@
     <button class="tab-btn" data-tab="subjects">Subjects</button>
     <button class="tab-btn" data-tab="quests">Quests</button>
     <button class="tab-btn" data-tab="notepad">Notepad</button>
+    <button class="tab-btn" data-tab="library">Library</button>
+<button class="tab-btn" data-tab="videos">Videos</button>
+    <button class="tab-btn" data-tab="daily">Discipline checker</button>
     <button class="tab-btn" onclick="window.open('https://ash-siam-creator.github.io/cgpa/', '_blank')">
     CG CALCULATOR
 </button>
@@ -682,6 +688,16 @@
   <div id="ytResults"></div>
 </div>
 <div style="text-align:center;margin-top:30px"><button class="reset-link" id="logoutBtn">log out</button></div>
+  <div class="tab-panel" id="panel-daily">
+  <div class="section-head"><span class="section-title">Daily checklist</span><div class="line"></div></div>
+  <div class="hud" style="padding:14px 18px">
+    <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--text-dim)"><span id="todoCount">0 / 0 done today</span><span>Streak: <b id="todoStreak" style="color:var(--gold)">0</b> days</span></div>
+    <div class="xp-track" style="margin-top:8px"><div class="xp-fill" id="todoBar" style="width:0%"></div></div>
+    <div id="todoWeek" style="margin-top:10px"></div>
+  </div>
+  <div class="add-task-row"><input type="text" id="todoInput" name="subject" placeholder="New daily task, e.g. Revise EEE 271"><button class="btn" id="todoAdd">Add</button></div>
+  <div id="todoList"></div>
+</div>
   <div class="foot">
     <button class="reset-link" id="resetBtn">reset all progress</button>
   </div>
@@ -1874,5 +1890,6 @@ if ("serviceWorker" in navigator) {
 }
 </script>
   <script src="js/extras.js"></script>
+  <script type="module" src="js/todo.js"></script>
 </body>
 </html>
