@@ -1,0 +1,1878 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>THE SYSTEM — Hunter's Log</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#8f7cff">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Chakra+Petch:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --void:#0a0a14;
+    --void2:#0e0e1c;
+    --panel:#121324;
+    --panel2:#171833;
+    --border:#2c2d55;
+    --border-soft:#1e1f3d;
+    --violet:#8f7cff;
+    --violet-dim:#4d3fa3;
+    --violet-glow: rgba(143,124,255,0.35);
+    --gold:#f2b73f;
+    --gold-dim:#8a6a1f;
+    --cyan:#4fd8e0;
+    --danger:#ff5d6c;
+    --success:#56e39f;
+    --text:#e8e8f5;
+    --text-dim:#8b8ca8;
+    --text-faint:#55567a;
+  }
+  *{box-sizing:border-box;}
+  html,body{
+    margin:0;padding:0;background:var(--void);color:var(--text);
+    font-family:'Chakra Petch',sans-serif;
+    min-height:100vh;
+  }
+  body{
+    background:
+      radial-gradient(ellipse 800px 500px at 50% -10%, rgba(143,124,255,0.10), transparent),
+      radial-gradient(ellipse 600px 400px at 100% 100%, rgba(79,216,224,0.06), transparent),
+      var(--void);
+  }
+  .display{font-family:'Rajdhani',sans-serif;}
+  .wrap{max-width:760px;margin:0 auto;padding:28px 18px 80px;}
+
+  ::selection{background:var(--violet-dim);color:#fff;}
+
+  /* ---------- NEON TITLE ---------- */
+  .neon-title{
+    text-align:center;
+    font-weight:700;
+    font-size:44px;
+    letter-spacing:6px;
+    margin:0 0 20px;
+    color:#fff;
+    position:relative;
+    z-index:1;
+    text-shadow:
+      0 0 6px #fff,
+      0 0 14px var(--violet),
+      0 0 26px var(--violet),
+      0 0 46px var(--cyan),
+      0 0 70px var(--cyan);
+    animation:flicker 4s infinite;
+  }
+  @keyframes flicker{
+    0%,19%,21%,23%,25%,54%,56%,100%{opacity:1;}
+    20%,24%,55%{opacity:0.82;}
+  }
+  @media(max-width:480px){
+    .neon-title{font-size:30px;letter-spacing:3px;}
+  }
+
+  /* ---------- GLOWING WAVE BACKGROUND ---------- */
+  .glow-waves{
+    position:fixed;
+    inset:0;
+    z-index:-1;
+    overflow:hidden;
+    pointer-events:none;
+  }
+  .wave{
+    position:absolute;
+    left:0;
+    width:200%;
+    height:42vh;
+  }
+  .wave1{
+    bottom:-4vh;
+    fill:var(--violet);
+    filter:drop-shadow(0 0 24px var(--violet)) drop-shadow(0 0 46px var(--violet)) blur(0.5px);
+    animation:waveMove 20s linear infinite;
+    opacity:.3;
+  }
+  .wave2{
+    bottom:-8vh;
+    fill:var(--cyan);
+    filter:drop-shadow(0 0 26px var(--cyan)) drop-shadow(0 0 50px var(--cyan)) blur(0.5px);
+    animation:waveMove 14s linear infinite reverse;
+    opacity:.22;
+  }
+  .wave3{
+    bottom:-2vh;
+    fill:var(--gold);
+    filter:drop-shadow(0 0 20px var(--gold)) blur(0.5px);
+    animation:waveMove 28s linear infinite;
+    opacity:.14;
+  }
+  @keyframes waveMove{
+    from{ transform:translateX(0); }
+    to{ transform:translateX(-50%); }
+  }
+  @media(prefers-reduced-motion: reduce){
+    .wave{ animation:none; }
+  }
+
+  /* ---------- WELCOME INTRO ---------- */
+  .welcome-overlay{
+    position:fixed;inset:0;z-index:200;
+    background:var(--void);
+    display:flex;align-items:center;justify-content:center;
+    flex-direction:column;
+    transition:opacity .8s ease, visibility .8s ease;
+  }
+  .welcome-overlay.hide{opacity:0;visibility:hidden;pointer-events:none;}
+  .welcome-inner{text-align:center;padding:20px;}
+  .welcome-eyebrow{
+    font-size:12px;letter-spacing:5px;color:var(--text-faint);text-transform:uppercase;
+    opacity:0;animation:wFadeUp .8s ease forwards .2s;
+  }
+  .welcome-line{
+    font-family:'Rajdhani',sans-serif;font-weight:700;
+    font-size:34px;letter-spacing:3px;color:var(--text);
+    margin-top:10px;
+    opacity:0;
+    animation:wFadeUp .9s ease forwards .6s;
+  }
+  .welcome-line .wname{color:var(--violet);}
+  .welcome-system{
+    font-family:'Rajdhani',sans-serif;font-weight:700;
+    font-size:52px;letter-spacing:8px;color:#fff;margin-top:14px;
+    text-shadow:
+      0 0 6px #fff,
+      0 0 14px var(--violet),
+      0 0 26px var(--violet),
+      0 0 46px var(--cyan),
+      0 0 70px var(--cyan);
+    opacity:0;
+    animation:wFadeUp 1s ease forwards 1.15s, flicker 4s infinite 2.15s;
+  }
+  .welcome-bar{
+    width:220px;height:2px;margin:26px auto 0;
+    background:var(--border-soft);position:relative;overflow:hidden;
+    opacity:0;animation:wFadeUp .6s ease forwards 1.6s;
+  }
+  .welcome-bar::after{
+    content:"";position:absolute;top:0;left:-40%;width:40%;height:100%;
+    background:linear-gradient(90deg, transparent, var(--cyan), transparent);
+    animation:wSweep 1.4s ease-in-out infinite 1.9s;
+  }
+  @keyframes wFadeUp{
+    from{opacity:0;transform:translateY(14px);}
+    to{opacity:1;transform:translateY(0);}
+  }
+  @keyframes wSweep{
+    0%{left:-40%;}
+    100%{left:100%;}
+  }
+  @media(max-width:480px){
+    .welcome-system{font-size:34px;letter-spacing:4px;}
+    .welcome-line{font-size:22px;}
+  }
+
+  /* ---------- HUD HEADER ---------- */
+  .hud{
+    position:relative;
+    border:1px solid var(--border);
+    background:linear-gradient(180deg, rgba(143,124,255,0.06), rgba(18,19,36,0.4));
+    border-radius:4px;
+    padding:20px 22px;
+    overflow:hidden;
+  }
+  .hud::before{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(115deg, transparent 40%, rgba(143,124,255,0.06) 50%, transparent 60%);
+    animation:scan 5s linear infinite;
+  }
+  @keyframes scan{0%{transform:translateX(-100%);}100%{transform:translateX(100%);}}
+  .hud-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;position:relative;z-index:1;}
+  .hud-label{font-size:11px;letter-spacing:3px;color:var(--text-faint);text-transform:uppercase;}
+  .player-name-row{display:flex;align-items:center;gap:10px;margin-top:4px;}
+  .player-name{
+    font-family:'Rajdhani',sans-serif;font-weight:700;font-size:26px;
+    background:transparent;border:none;color:var(--text);
+    border-bottom:1px dashed transparent;outline:none;padding:0;
+    max-width:260px;
+  }
+  .player-name:hover, .player-name:focus{border-bottom-color:var(--violet);}
+  .rank-badge{
+    font-family:'Rajdhani',sans-serif;font-weight:700;font-size:15px;
+    color:var(--gold);border:1px solid var(--gold-dim);background:rgba(242,183,63,0.08);
+    padding:3px 10px;border-radius:3px;letter-spacing:1px;white-space:nowrap;
+  }
+  .hud-stats{display:flex;gap:22px;flex-wrap:wrap;margin-top:2px;position:relative;z-index:1;}
+  .stat{min-width:74px;}
+  .stat-num{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:22px;color:var(--cyan);}
+  .stat-lbl{font-size:10px;letter-spacing:2px;color:var(--text-faint);text-transform:uppercase;}
+  .xp-row{margin-top:16px;position:relative;z-index:1;}
+  .xp-labels{display:flex;justify-content:space-between;font-size:11px;color:var(--text-dim);margin-bottom:5px;}
+  .xp-track{height:8px;background:var(--void2);border:1px solid var(--border-soft);border-radius:4px;overflow:hidden;}
+  .xp-fill{height:100%;background:linear-gradient(90deg,var(--violet-dim),var(--violet));transition:width .5s ease;}
+
+  /* ---------- DAILY QUEST ---------- */
+  .daily-quest{
+    border:1px solid var(--border);
+    background:linear-gradient(180deg, rgba(255,93,108,0.05), rgba(18,19,36,0.4));
+    border-radius:4px;padding:16px 20px;margin-top:18px;
+  }
+  .daily-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;}
+  .daily-title{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:14px;letter-spacing:2px;color:var(--text-dim);text-transform:uppercase;}
+  .daily-status{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:12px;letter-spacing:1px;padding:3px 9px;border-radius:3px;}
+  .daily-status.pending{color:var(--cyan);border:1px solid var(--cyan);background:rgba(79,216,224,0.08);}
+  .daily-status.cleared{color:var(--success);border:1px solid var(--success);background:rgba(86,227,159,0.08);}
+  .daily-track{height:8px;background:var(--void2);border:1px solid var(--border-soft);border-radius:4px;overflow:hidden;margin-top:12px;}
+  .daily-fill{height:100%;background:linear-gradient(90deg,var(--danger),var(--gold));transition:width .5s ease;}
+  .daily-sub{font-size:11px;color:var(--text-faint);margin-top:8px;}
+
+  /* ---------- SECTION HEADS ---------- */
+  .section-head{
+    display:flex;align-items:center;gap:10px;margin:34px 0 14px;
+  }
+  .section-head .line{flex:1;height:1px;background:linear-gradient(90deg, var(--border), transparent);}
+  .section-title{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:15px;letter-spacing:3px;color:var(--text-dim);text-transform:uppercase;}
+
+  /* ---------- LEVEL CARDS ---------- */
+  .level-card{
+    border:1px solid var(--border-soft);background:var(--panel);
+    border-radius:4px;margin-bottom:12px;overflow:hidden;
+    transition:border-color .2s;
+  }
+  .level-card.active{border-color:var(--violet-dim);box-shadow:0 0 0 1px var(--violet-dim), 0 0 24px -8px var(--violet-glow);}
+  .level-card.completed{border-color:rgba(86,227,159,0.25);}
+  .level-card.locked{opacity:0.45;}
+  .level-head{
+    display:flex;align-items:center;gap:14px;padding:14px 16px;cursor:pointer;user-select:none;
+  }
+  .level-card.locked .level-head{cursor:not-allowed;}
+  .level-num{
+    font-family:'Rajdhani',sans-serif;font-weight:700;font-size:20px;
+    width:38px;height:38px;flex:0 0 38px;border-radius:3px;
+    display:flex;align-items:center;justify-content:center;
+    background:var(--void2);border:1px solid var(--border-soft);color:var(--text-dim);
+  }
+  .level-card.active .level-num{color:var(--violet);border-color:var(--violet-dim);}
+  .level-card.completed .level-num{color:var(--success);border-color:rgba(86,227,159,0.3);}
+  .level-info{flex:1;min-width:0;}
+  .level-title{font-family:'Rajdhani',sans-serif;font-weight:600;font-size:16px;}
+  .level-sub{font-size:11px;color:var(--text-faint);margin-top:2px;letter-spacing:0.5px;}
+  .level-status-icon{font-size:12px;color:var(--text-faint);letter-spacing:1px;}
+  .level-body{padding:0 16px 16px;border-top:1px solid var(--border-soft);}
+
+  /* ---------- TASKS ---------- */
+  .task{
+    display:flex;align-items:center;gap:12px;
+    background:var(--void2);border:1px solid var(--border-soft);border-radius:3px;
+    padding:11px 12px;margin-top:10px;
+  }
+  .task.done{border-color:rgba(86,227,159,0.25);}
+  .task.running{border-color:var(--cyan);box-shadow:0 0 14px -6px rgba(79,216,224,0.5);}
+  .task-main{flex:1;min-width:0;}
+  .task-subject{font-weight:600;font-size:14px;}
+  .task-subject.done-text{color:var(--text-dim);text-decoration:line-through;}
+  .task-dur{font-size:11px;color:var(--text-faint);margin-top:2px;}
+  .task-timer{
+    font-family:'Rajdhani',sans-serif;font-weight:700;font-size:19px;color:var(--cyan);
+    min-width:64px;text-align:right;
+  }
+  .task-timer.done-text{color:var(--success);}
+  .icon-btn{
+    background:none;border:1px solid var(--border);color:var(--text-dim);
+    width:30px;height:30px;border-radius:3px;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;font-size:14px;
+    flex:0 0 30px;
+  }
+  .icon-btn:hover{border-color:var(--violet);color:var(--violet);}
+  .icon-btn.danger:hover{border-color:var(--danger);color:var(--danger);}
+
+  .add-task-row{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;}
+  .add-task-row input{
+    background:var(--void2);border:1px solid var(--border-soft);color:var(--text);
+    border-radius:3px;padding:8px 10px;font-family:'Chakra Petch',sans-serif;font-size:13px;
+    outline:none;
+  }
+  .add-task-row input:focus{border-color:var(--violet-dim);}
+  .add-task-row input[name="subject"]{flex:1;min-width:120px;}
+  .add-task-row input[name="mins"]{width:70px;}
+  .btn{
+    font-family:'Rajdhani',sans-serif;font-weight:600;letter-spacing:1px;font-size:13px;
+    background:var(--violet-dim);color:#fff;border:none;border-radius:3px;
+    padding:8px 16px;cursor:pointer;transition:background .15s;
+  }
+  .btn:hover{background:var(--violet);}
+  .btn.ghost{background:transparent;border:1px solid var(--border);color:var(--text-dim);}
+  .btn.ghost:hover{border-color:var(--violet);color:var(--violet);}
+  .btn:disabled{opacity:0.4;cursor:not-allowed;}
+
+  .empty-hint{font-size:12px;color:var(--text-faint);margin-top:12px;font-style:italic;}
+  .locked-msg{font-size:12px;color:var(--text-faint);padding:0 16px 14px;}
+
+  /* ---------- LEVEL UP MODAL ---------- */
+  .overlay{
+    position:fixed;inset:0;background:rgba(4,4,10,0.86);
+    display:none;align-items:center;justify-content:center;z-index:50;padding:20px;
+  }
+  .overlay.show{display:flex;}
+  .lu-card{
+    max-width:420px;width:100%;text-align:center;
+    background:linear-gradient(180deg, rgba(143,124,255,0.10), var(--panel));
+    border:1px solid var(--gold-dim);border-radius:6px;padding:32px 26px;
+    position:relative;overflow:hidden;
+  }
+  .lu-eyebrow{font-size:11px;letter-spacing:4px;color:var(--text-faint);text-transform:uppercase;}
+  .lu-title{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:38px;color:var(--gold);margin:8px 0 2px;
+    text-shadow:0 0 24px rgba(242,183,63,0.5);}
+  .lu-newlevel{font-size:14px;color:var(--text-dim);margin-bottom:20px;}
+  .lu-reward-box{
+    background:var(--void2);border:1px solid var(--border-soft);border-radius:4px;
+    padding:16px 18px;margin-bottom:20px;text-align:left;
+  }
+  .lu-reward-tag{font-size:10px;letter-spacing:2px;color:var(--violet);text-transform:uppercase;margin-bottom:6px;}
+  .lu-reward-text{font-size:14px;line-height:1.5;color:var(--text);}
+
+  /* ---------- FOOTER / RESET ---------- */
+  .foot{display:flex;justify-content:center;margin-top:44px;}
+  .reset-link{font-size:11px;color:var(--text-faint);background:none;border:none;cursor:pointer;letter-spacing:1px;}
+  .reset-link:hover{color:var(--danger);}
+
+  /* ---------- TITLE BADGE ---------- */
+  .title-badge{
+    font-size:11px;letter-spacing:1.5px;color:var(--violet);
+    border:1px solid var(--violet-dim);background:rgba(143,124,255,0.08);
+    padding:2px 9px;border-radius:3px;display:inline-block;margin-top:6px;
+    text-transform:uppercase;
+  }
+
+  /* ---------- TAB NAV ---------- */
+  .tabnav{
+    display:flex;gap:6px;margin-top:26px;overflow-x:auto;
+    border-bottom:1px solid var(--border-soft);padding-bottom:0;
+  }
+  .tabnav::-webkit-scrollbar{display:none;}
+  .tab-btn{
+    font-family:'Rajdhani',sans-serif;font-weight:600;letter-spacing:1.5px;font-size:12.5px;
+    background:none;border:none;color:var(--text-faint);cursor:pointer;
+    padding:10px 14px;text-transform:uppercase;white-space:nowrap;
+    border-bottom:2px solid transparent;transition:color .15s,border-color .15s;
+  }
+  .tab-btn:hover{color:var(--text-dim);}
+  .tab-btn.active{color:var(--violet);border-bottom-color:var(--violet);}
+  .tab-panel{display:none;}
+  .tab-panel.active{display:block;}
+
+  /* ---------- STAT GRID (dashboard) ---------- */
+  .dash-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:20px;}
+  .dash-card{
+    border:1px solid var(--border-soft);background:var(--panel);border-radius:4px;
+    padding:14px 12px;text-align:center;
+  }
+  .dash-num{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:21px;color:var(--cyan);}
+  .dash-lbl{font-size:10px;letter-spacing:1.5px;color:var(--text-faint);text-transform:uppercase;margin-top:4px;}
+  @media(max-width:480px){ .dash-grid{grid-template-columns:repeat(2,1fr);} }
+
+  /* ---------- SUBJECT BARS (used in dashboard + mastery) ---------- */
+  .bar-row{margin-bottom:12px;}
+  .bar-row-top{display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:5px;}
+  .bar-row-top .sname{font-weight:600;}
+  .bar-row-top .sval{color:var(--text-faint);font-size:11px;}
+  .bar-track{height:9px;background:var(--void2);border:1px solid var(--border-soft);border-radius:4px;overflow:hidden;}
+  .bar-fill{height:100%;background:linear-gradient(90deg,var(--violet-dim),var(--cyan));border-radius:4px;}
+
+  /* ---------- HEATMAP ---------- */
+  .heatmap-wrap{overflow-x:auto;padding-bottom:6px;}
+  .heatmap{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,11px);gap:3px;width:max-content;}
+  .hm-cell{width:11px;height:11px;border-radius:2px;background:var(--void2);border:1px solid var(--border-soft);}
+  .hm-cell[data-lvl="1"]{background:#233a5c;border-color:#2c4a72;}
+  .hm-cell[data-lvl="2"]{background:#215c6b;border-color:#297686;}
+  .hm-cell[data-lvl="3"]{background:#4d3fa3;border-color:#6c58d6;}
+  .hm-cell[data-lvl="4"]{background:var(--violet);border-color:#b1a3ff;box-shadow:0 0 6px -1px var(--violet-glow);}
+  .heatmap-legend{display:flex;align-items:center;gap:5px;font-size:10px;color:var(--text-faint);margin-top:8px;justify-content:flex-end;}
+
+  /* ---------- HISTORY LIST ---------- */
+  .hist-row{
+    display:flex;justify-content:space-between;align-items:center;gap:10px;
+    padding:9px 0;border-bottom:1px solid var(--border-soft);font-size:12.5px;
+  }
+  .hist-row:last-child{border-bottom:none;}
+  .hist-date{color:var(--text-faint);font-size:11px;min-width:52px;}
+  .hist-subj{flex:1;font-weight:600;}
+  .hist-mins{color:var(--cyan);font-family:'Rajdhani',sans-serif;font-weight:700;}
+
+  /* ---------- SEMESTER TRACKER ---------- */
+  .sem-card{border:1px solid var(--border-soft);background:var(--panel);border-radius:4px;padding:16px 16px 10px;margin-bottom:18px;}
+  .sem-row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap;}
+  .sem-row label{font-size:11px;letter-spacing:1px;color:var(--text-dim);text-transform:uppercase;flex:1;min-width:110px;}
+  .sem-inputs{display:flex;align-items:center;gap:6px;}
+  .sem-inputs input{
+    background:var(--void2);border:1px solid var(--border-soft);color:var(--text);
+    border-radius:3px;padding:5px 8px;font-family:'Chakra Petch',sans-serif;font-size:12.5px;
+    width:52px;text-align:center;outline:none;
+  }
+  .sem-inputs input:focus{border-color:var(--violet-dim);}
+  .sem-inputs input.wide{width:64px;}
+  .sem-inputs span{color:var(--text-faint);font-size:12px;}
+
+  /* ---------- HIDDEN QUEST CARD ---------- */
+  .quest-card{
+    border:1px solid var(--gold-dim);background:linear-gradient(180deg, rgba(242,183,63,0.07), var(--panel));
+    border-radius:4px;padding:16px;margin-bottom:16px;
+  }
+  .quest-eyebrow{font-size:10px;letter-spacing:3px;color:var(--gold);text-transform:uppercase;margin-bottom:6px;}
+  .quest-text{font-family:'Rajdhani',sans-serif;font-weight:600;font-size:17px;margin-bottom:4px;}
+  .quest-reward{font-size:12px;color:var(--text-dim);margin-bottom:12px;}
+  .quest-done-msg{font-size:12.5px;color:var(--success);}
+
+  /* ---------- TITLES LADDER ---------- */
+  .title-ladder{display:flex;flex-direction:column;gap:0;}
+  .title-step{
+    display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--border-soft);
+    opacity:0.4;
+  }
+  .title-step:last-child{border-bottom:none;}
+  .title-step.reached{opacity:1;}
+  .title-step.current .title-step-name{color:var(--gold);}
+  .title-step-dot{width:9px;height:9px;border-radius:50%;background:var(--text-faint);flex:0 0 9px;}
+  .title-step.reached .title-step-dot{background:var(--violet);}
+  .title-step.current .title-step-dot{background:var(--gold);box-shadow:0 0 8px rgba(242,183,63,0.6);}
+  .title-step-name{font-family:'Rajdhani',sans-serif;font-weight:600;font-size:14.5px;}
+  .title-step-req{font-size:10.5px;color:var(--text-faint);margin-left:auto;}
+
+  /* ---------- WISDOM CARD ---------- */
+  .wisdom-card{
+    border:1px solid var(--border-soft);background:var(--panel);border-radius:4px;
+    padding:16px;margin-bottom:16px;
+  }
+  .wisdom-eyebrow{font-size:10px;letter-spacing:3px;color:var(--cyan);text-transform:uppercase;margin-bottom:8px;}
+  .wisdom-text{font-size:13.5px;line-height:1.6;color:var(--text-dim);}
+
+  /* ---------- NOTEPAD ---------- */
+  .notepad-card{
+    border:1px solid var(--border-soft);background:var(--panel);border-radius:4px;
+    padding:14px;margin-bottom:18px;
+  }
+  .note-textarea{
+    width:100%;background:var(--void2);border:1px solid var(--border-soft);color:var(--text);
+    border-radius:3px;padding:10px 12px;font-family:'Chakra Petch',sans-serif;font-size:13.5px;
+    outline:none;resize:vertical;min-height:80px;line-height:1.5;
+  }
+  .note-textarea:focus{border-color:var(--violet-dim);}
+  .notepad-actions{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap;}
+  .notepad-hint{font-size:10.5px;color:var(--text-faint);letter-spacing:0.5px;}
+  .note-card{
+    border:1px solid var(--border-soft);background:var(--panel);border-radius:4px;
+    padding:14px;margin-bottom:10px;position:relative;
+  }
+  .note-meta{font-size:10.5px;color:var(--text-faint);letter-spacing:1px;text-transform:uppercase;margin-bottom:8px;}
+  .note-text{font-size:13.5px;line-height:1.6;color:var(--text);white-space:pre-wrap;word-break:break-word;padding-right:34px;}
+  .note-del{
+    position:absolute;top:12px;right:12px;
+  }
+
+  @media(max-width:480px){
+    .hud-stats{gap:14px;}
+    .lu-title{font-size:30px;}
+    .dash-grid{gap:8px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="welcome-overlay" id="welcomeOverlay">
+  <div class="welcome-inner">
+    <div class="welcome-eyebrow">System notice</div>
+    <div class="welcome-line">Welcome player, <span class="wname" id="welcomeName">Hunter</span></div>
+    <div class="welcome-system display">THE SYSTEM</div>
+    <div class="welcome-bar"></div>
+  </div>
+</div>
+
+<div class="glow-waves" aria-hidden="true">
+  <svg class="wave wave1" viewBox="0 0 2880 320" preserveAspectRatio="none">
+    <defs>
+      <path id="waveShape1" d="M0,160L48,170.7C96,181,192,203,288,192C384,181,480,139,576,133.3C672,128,768,160,864,181.3C960,203,1056,213,1152,197.3C1248,181,1344,139,1392,117.3L1440,96L1440,320L0,320Z"/>
+    </defs>
+    <use href="#waveShape1" x="0" y="0"/>
+    <use href="#waveShape1" x="1440" y="0"/>
+  </svg>
+  <svg class="wave wave2" viewBox="0 0 2880 320" preserveAspectRatio="none">
+    <defs>
+      <path id="waveShape2" d="M0,192L60,181.3C120,171,240,149,360,154.7C480,160,600,192,720,197.3C840,203,960,181,1080,165.3C1200,149,1320,139,1380,133.3L1440,128L1440,320L0,320Z"/>
+    </defs>
+    <use href="#waveShape2" x="0" y="0"/>
+    <use href="#waveShape2" x="1440" y="0"/>
+  </svg>
+  <svg class="wave wave3" viewBox="0 0 2880 320" preserveAspectRatio="none">
+    <defs>
+      <path id="waveShape3" d="M0,128L80,144C160,160,320,192,480,197.3C640,203,800,181,960,154.7C1120,128,1280,96,1360,80L1440,64L1440,320L0,320Z"/>
+    </defs>
+    <use href="#waveShape3" x="0" y="0"/>
+    <use href="#waveShape3" x="1440" y="0"/>
+  </svg>
+</div>
+
+<datalist id="buetSubjects">
+  <option value="Math 291 — Diff. Eq., Vector Calculus & Laplace">
+  <option value="EEE 271 — Electrical Machines and Electronics">
+  <option value="MME 295 — Engineering Materials II">
+  <option value="CSE 295 — Computer Programming Techniques">
+  <option value="ME 245 — Engineering Mechanics & Theory of Machines">
+  <option value="EEE 272 — Electrical Machines Sessional">
+  <option value="MME 296 — Engineering Materials Sessional">
+  <option value="CSE 296 — Computer Programming Sessional">
+  <option value="IPE 204 — Engineering Graphics & CAD Sessional">
+</datalist>
+<div class="wrap">
+
+  <h1 class="neon-title display">THE SYSTEM</h1>
+
+  <div class="hud">
+    <div class="hud-top">
+      <div>
+        <div class="hud-label">Status window</div>
+        <div class="player-name-row">
+          <input class="player-name display" id="playerName" maxlength="20" spellcheck="false">
+        </div>
+        <div class="title-badge" id="titleBadge">Lazy Hunter</div>
+      </div>
+      <div class="rank-badge" id="rankBadge">E-RANK</div>
+    </div>
+    <div class="hud-stats">
+      <div class="stat"><div class="stat-num display" id="statLevel">1</div><div class="stat-lbl">Level</div></div>
+      <div class="stat"><div class="stat-num display" id="statMinutes">0</div><div class="stat-lbl">Minutes</div></div>
+      <div class="stat"><div class="stat-num display" id="statStreak">0</div><div class="stat-lbl">Streak</div></div>
+      <div class="stat"><div class="stat-num display" id="statTasks">0</div><div class="stat-lbl">Tasks done</div></div>
+      <div class="stat"><div class="stat-num display" id="statBonusExp">0</div><div class="stat-lbl">Bonus EXP</div></div>
+    </div>
+    <div class="xp-row">
+      <div class="xp-labels"><span>Progress to next rank</span><span id="xpText">0%</span></div>
+      <div class="xp-track"><div class="xp-fill" id="xpFill" style="width:0%"></div></div>
+    </div>
+  </div>
+
+  <div class="daily-quest">
+    <div class="daily-head">
+      <span class="daily-title">Daily quest — study 180 min</span>
+      <span class="daily-status" id="dailyStatusBadge">0 / 180 min</span>
+    </div>
+    <div class="daily-track"><div class="daily-fill" id="dailyFill" style="width:0%"></div></div>
+    <div class="daily-sub" id="dailySub">Miss this quest before the day resets and you'll be demoted a level.</div>
+  </div>
+
+  <div class="tabnav" id="tabNav">
+    <button class="tab-btn active" data-tab="dungeon">Dungeon</button>
+    <button class="tab-btn" data-tab="stats">Stats</button>
+    <button class="tab-btn" data-tab="subjects">Subjects</button>
+    <button class="tab-btn" data-tab="quests">Quests</button>
+    <button class="tab-btn" data-tab="notepad">Notepad</button>
+    <button class="tab-btn" onclick="window.open('https://ash-siam-creator.github.io/cgpa/', '_blank')">
+    CG CALCULATOR
+</button>
+  </div>
+
+  <!-- ============ DUNGEON TAB ============ -->
+  <div class="tab-panel active" id="panel-dungeon">
+    <div class="section-head">
+      <span class="section-title">Dungeon levels</span>
+      <div class="line"></div>
+    </div>
+    <div id="levelsContainer"></div>
+  </div>
+
+  <!-- ============ STATS TAB ============ -->
+  <div class="tab-panel" id="panel-stats">
+    <div class="section-head">
+      <span class="section-title">Statistics dashboard</span>
+      <div class="line"></div>
+    </div>
+    <div class="dash-grid" id="dashGrid"></div>
+
+    <div class="section-head">
+      <span class="section-title">Study heat map</span>
+      <div class="line"></div>
+    </div>
+    <div class="heatmap-wrap"><div class="heatmap" id="heatmap"></div></div>
+    <div class="heatmap-legend">
+      <span>Less</span>
+      <div class="hm-cell" data-lvl="0"></div>
+      <div class="hm-cell" data-lvl="1"></div>
+      <div class="hm-cell" data-lvl="2"></div>
+      <div class="hm-cell" data-lvl="3"></div>
+      <div class="hm-cell" data-lvl="4"></div>
+      <span>More</span>
+    </div>
+
+    <div class="section-head">
+      <span class="section-title">Time by subject</span>
+      <div class="line"></div>
+    </div>
+    <div id="dashSubjectBars"></div>
+
+    <div class="section-head">
+      <span class="section-title">Session history</span>
+      <div class="line"></div>
+    </div>
+    <div id="historyList"></div>
+  </div>
+
+  <!-- ============ SUBJECTS TAB ============ -->
+  <div class="tab-panel" id="panel-subjects">
+    <div class="section-head">
+      <span class="section-title">Semester goal &middot; BUET</span>
+      <div class="line"></div>
+    </div>
+    <div class="sem-card" id="semesterCard"></div>
+
+    <div class="section-head">
+      <span class="section-title">Subject mastery</span>
+      <div class="line"></div>
+    </div>
+    <div id="subjectMastery"></div>
+  </div>
+
+  <!-- ============ QUESTS TAB ============ -->
+  <div class="tab-panel" id="panel-quests">
+    <div class="section-head">
+      <span class="section-title">Hidden quest</span>
+      <div class="line"></div>
+    </div>
+    <div id="hiddenQuestArea"></div>
+
+    <div class="section-head">
+      <span class="section-title">Daily wisdom</span>
+      <div class="line"></div>
+    </div>
+    <div class="wisdom-card">
+      <div class="wisdom-eyebrow">The System speaks</div>
+      <div class="wisdom-text" id="wisdomText">Complete a level to receive wisdom from the System.</div>
+    </div>
+
+    <div class="section-head">
+      <span class="section-title">Title ladder</span>
+      <div class="line"></div>
+    </div>
+    <div class="title-ladder" id="titleLadder"></div>
+  </div>
+
+  <!-- ============ NOTEPAD TAB ============ -->
+  <div class="tab-panel" id="panel-notepad">
+    <div class="section-head">
+      <span class="section-title">Hunter's notepad</span>
+      <div class="line"></div>
+    </div>
+    <div class="notepad-card">
+      <textarea id="noteInput" class="note-textarea" rows="4" placeholder="Jot down your thoughts on study, or anything else on your mind..."></textarea>
+      <div class="notepad-actions">
+        <span class="notepad-hint">Ctrl/Cmd + Enter to save</span>
+        <button class="btn" id="saveNoteBtn">Save note</button>
+      </div>
+    </div>
+    <div id="notesList"></div>
+  </div>
+ <div class="tab-panel" id="panel-library">
+  <div class="section-head"><span class="section-title">Study materials</span><div class="line"></div></div>
+  <input type="file" id="pdfUpload" accept="application/pdf" multiple>
+  <div id="fileList"></div>
+</div>
+<div class="tab-panel" id="panel-videos">
+  <div class="section-head"><span class="section-title">Safe video search</span><div class="line"></div></div>
+  <div class="add-task-row"><input type="password" id="ytKey" placeholder="YouTube API key (saved on this device)" style="flex:1"></div>
+  <div class="add-task-row"><input type="text" id="ytQ" name="subject" placeholder="Search a topic, e.g. Laplace transform"><button class="btn" id="ytGo">Search</button></div>
+  <div id="ytPlayer" style="display:none;margin-top:14px"></div>
+  <div id="ytResults"></div>
+</div>
+<div style="text-align:center;margin-top:30px"><button class="reset-link" id="logoutBtn">log out</button></div>
+  <div class="foot">
+    <button class="reset-link" id="resetBtn">reset all progress</button>
+  </div>
+</div>
+
+<div class="overlay" id="csOverlay">
+  <div class="lu-card">
+    <div class="lu-eyebrow">System notice</div>
+    <div class="lu-title display" id="csTitle" style="font-size:28px;">MILESTONE</div>
+    <div class="lu-newlevel" id="csSub"></div>
+    <div class="lu-reward-box">
+      <div class="lu-reward-tag">Cutscene</div>
+      <div class="lu-reward-text" id="csText"></div>
+    </div>
+    <button class="btn" id="csCloseBtn">Continue</button>
+  </div>
+</div>
+
+<div class="overlay" id="luOverlay">
+  <div class="lu-card">
+    <div class="lu-eyebrow">System notice</div>
+    <div class="lu-title display">LEVEL UP</div>
+    <div class="lu-newlevel" id="luNewLevel">You have reached Level 2.</div>
+    <div class="lu-reward-box">
+      <div class="lu-reward-tag" id="luRewardTag">Reward — knowledge</div>
+      <div class="lu-reward-text" id="luRewardText"></div>
+    </div>
+    <button class="btn" id="luCloseBtn">Continue</button>
+  </div>
+</div>
+
+<div class="overlay" id="penOverlay">
+  <div class="overlay" id="authOverlay" style="z-index:300;">
+  <div class="lu-card">
+    <div class="lu-eyebrow">System notice</div>
+    <div class="lu-title display" style="font-size:30px;">PLAYER LOGIN</div>
+    <div class="add-task-row" style="justify-content:center;flex-direction:column">
+      <input type="text" id="authUser" placeholder="Username" autocomplete="username">
+      <input type="password" id="authPass" placeholder="Password (min 6 characters)" autocomplete="current-password">
+    </div>
+    <div class="lu-newlevel" id="authMsg" style="color:var(--danger);margin-top:10px"></div>
+    <button class="btn" id="authLogin">Log in</button>
+    <button class="btn ghost" id="authReg">Create account</button>
+  </div>
+</div>
+<div id="pdfView" style="display:none;position:fixed;inset:0;z-index:150;background:#0a0a14;flex-direction:column">
+  <div style="display:flex;gap:6px;flex-wrap:wrap;padding:8px;border-bottom:1px solid var(--border)">
+    <button class="btn" data-tool="pen">Pen</button>
+    <button class="btn ghost" data-tool="hl">Highlight</button>
+    <button class="btn ghost" data-tool="text">Text</button>
+    <button class="btn ghost" data-tool="img">Image</button>
+    <input type="color" id="pdfColor" value="#ff3b3b" style="width:36px;height:34px;border:none;background:none">
+    <button class="btn ghost" id="pdfUndo">Undo</button>
+    <button class="btn ghost" id="pgPrev">&lt;</button><span id="pgInfo" style="align-self:center;font-size:13px"></span><button class="btn ghost" id="pgNext">&gt;</button>
+    <button class="btn" id="pdfSave">Download edited PDF</button>
+    <button class="btn ghost" id="pdfClose">Close</button>
+    <input type="file" id="pdfImgIn" accept="image/*" hidden>
+  </div>
+  <div style="flex:1;overflow:auto;display:flex;justify-content:center;padding:10px">
+    <div style="position:relative;height:max-content">
+      <canvas id="pdfCanvas"></canvas>
+      <canvas id="pdfOverlay" style="position:absolute;left:0;top:0;touch-action:none"></canvas>
+    </div>
+  </div>
+</div>
+<script src="extras.js"></script>
+  <div class="lu-card" style="border-color:var(--danger);">
+    <div class="lu-eyebrow">System notice</div>
+    <div class="lu-title display" style="color:var(--danger);text-shadow:0 0 24px rgba(255,93,108,0.5);">PENALTY</div>
+    <div class="lu-newlevel" id="penMsg">The daily quest was not completed.</div>
+    <div class="lu-reward-box">
+      <div class="lu-reward-tag" style="color:var(--danger);">Consequence</div>
+      <div class="lu-reward-text" id="penDetail"></div>
+    </div>
+    <button class="btn" id="penCloseBtn" style="background:var(--danger);">Accept</button>
+  </div>
+</div>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+import { getFirestore, doc, setDoc, getDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+
+ import { firebaseConfig } from "./js/firebase-config.js";
+  const firebaseApp = initializeApp(firebaseConfig);
+  const db = getFirestore(firebaseApp);
+  const auth = getAuth(firebaseApp);
+let docRef = null;
+function requireLogin(){
+  return new Promise(res=>{
+    const ov=document.getElementById('authOverlay'), msg=document.getElementById('authMsg');
+    let started=false;
+    onAuthStateChanged(auth,u=>{
+      if(u && !started){
+        started=true; docRef=doc(db,"users",u.uid); ov.classList.remove('show');
+        window.dispatchEvent(new CustomEvent('hunter-login',{detail:u.uid})); res();
+      } else if(!u){ ov.classList.add('show'); }
+    });
+    const go=async reg=>{
+      const name=document.getElementById('authUser').value.trim().toLowerCase().replace(/[^a-z0-9_.-]/g,'');
+      if(!name){ msg.textContent='Enter a username.'; return; }
+      try{ await (reg?createUserWithEmailAndPassword:signInWithEmailAndPassword)(auth,name+'@thesystem.app',document.getElementById('authPass').value); }
+      catch(e){ msg.textContent=e.code.replace('auth/','').replace(/-/g,' '); }
+    };
+    document.getElementById('authLogin').onclick=()=>go(false);
+    document.getElementById('authReg').onclick=()=>go(true);
+    document.getElementById('logoutBtn').onclick=async()=>{ await signOut(auth); location.reload(); };
+  });
+}
+
+(function(){
+(function(){
+  const REWARDS = {
+    knowledge: [
+      "The human brain has no pain receptors of its own — brain surgery can be performed on a conscious patient without them feeling the cutting.",
+      "A single bolt of lightning is roughly five times hotter than the surface of the sun.",
+      "Octopuses have three hearts and blue blood, and two of the hearts stop beating when they swim.",
+      "Honey found in ancient Egyptian tombs thousands of years old is still edible — it essentially never spoils.",
+      "The Eiffel Tower grows about 15 centimeters taller in summer as the iron expands in the heat.",
+      "Bananas are naturally slightly radioactive because of their potassium content.",
+      "A day on Venus is longer than a year on Venus — it rotates that slowly.",
+      "Sharks have existed longer than trees — sharks predate trees by tens of millions of years.",
+      "Your stomach lining replaces itself every few days, otherwise it would digest itself.",
+      "There are more possible chess games than atoms in the observable universe.",
+      "Wombat droppings are cube-shaped, which stops them from rolling away and helps mark territory.",
+      "The shortest war in recorded history lasted well under an hour.",
+      "Glass is technically an amorphous solid — its atoms are arranged more like a very slow-moving liquid than a crystal.",
+      "Sound travels about four times faster underwater than it does through air.",
+      "A group of flamingos is called a 'flamboyance.'"
+    ],
+    joke: [
+      "Why did the electron break up with the proton? It just wasn't a positive relationship.",
+      "I told my computer I needed a break, and now it won't stop sending me vacation ads.",
+      "Why do programmers prefer dark mode? Because light attracts bugs.",
+      "Parallel lines have so much in common. It's a shame they'll never meet.",
+      "I would tell a chemistry joke, but I know I wouldn't get a reaction.",
+      "Why did the student eat his homework? Because the teacher said it was a piece of cake.",
+      "I used to be a mechanical engineer, but I couldn't handle the pressure — so I switched to fluids.",
+      "Why was the equal sign so humble? Because it knew it wasn't less than or greater than anyone else.",
+      "How does a mathematician induce good behavior in her children? 'I've told you n times, I've told you n+1 times...'",
+      "Why did the circuit break up with the battery? It felt no connection.",
+      "I have a joke about vectors, but it doesn't really have a point without direction.",
+      "Why don't scientists trust atoms? Because they make up everything.",
+      "What do you call a factory that makes decent products? A satisfactory.",
+      "Why was the gear always calm under pressure? Because it knew how to mesh with others.",
+      "I'm reading a book on anti-gravity. It's impossible to put down."
+    ],
+    tip: [
+      "Study in 25-45 minute focused blocks with short breaks — attention naturally dips after that window.",
+      "Explaining a concept out loud, even to an empty room, reveals gaps a silent re-read never will.",
+      "Review new material once within 24 hours — it roughly doubles what you retain a week later.",
+      "Interleaving subjects in one sitting builds stronger recall than grinding one topic for hours.",
+      "Write the problem down before searching for the method — half of engineering is framing the question right.",
+      "Sleep is when short-term memory gets filed into long-term memory. Skipping it costs you the studying you already did.",
+      "Testing yourself from blank paper beats re-reading notes by a wide margin.",
+      "A messy first attempt at a problem is worth more than a perfect read-through of the solution.",
+      "Group similar problem types together the first time you learn them, then mix them once you're comfortable.",
+      "The two hardest hours to start studying are usually the two most valuable ones."
+    ],
+    quote: [
+      "Discipline is choosing between what you want now and what you want most.",
+      "The obstacle in the path becomes the path. Never forget, within every obstacle is an opportunity.",
+      "Amateurs sit and wait for inspiration. The rest of us just get up and go to work.",
+      "You do not rise to the level of your goals. You fall to the level of your systems.",
+      "It always seems impossible until it's done.",
+      "The pain of discipline weighs ounces. The pain of regret weighs tons.",
+      "Small daily improvements are the key to staggering long-term results.",
+      "Motivation gets you started. Habit keeps you going.",
+      "Hard choices, easy life. Easy choices, hard life."
+    ],
+    gift: [
+      "A gate has closed. Somewhere in your mind, a small room you didn't have before now exists — permanently.",
+      "The System records this: consistency, not talent, is the stat you have been grinding.",
+      "Rest is not a pause in the leveling process. It is part of it. The System permits it.",
+      "You are stronger than the version of you that started this level. That version cannot be recovered — only built upon.",
+      "A hidden quest has been quietly completed: 'Show up on a day you didn't want to.'",
+      "The gap between Level 1 and every level after it is the only gap that ever mattered.",
+      "No one else can see your stat sheet. That is exactly why it is honest.",
+      "The System notes: difficulty does not decrease with level. Capacity does.",
+      "Somewhere, a slightly less capable version of you just got left behind. Good.",
+      "A title has been unlocked, visible only to you: 'One Who Continued.'",
+      "The dungeon did not get easier. You got heavier.",
+      "This is not the last level. It was never going to be the last level. Proceed anyway.",
+      "The System has logged this attempt as evidence — for the next time you doubt whether you can.",
+      "Small gains compound in silence, then announce themselves all at once. This is that announcement.",
+      "You did not skip today. That is the whole game."
+    ]
+  };
+
+  const RANKS = [
+    {min:1, max:4, name:"E-RANK"},
+    {min:5, max:9, name:"D-RANK"},
+    {min:10, max:14, name:"C-RANK"},
+    {min:15, max:19, name:"B-RANK"},
+    {min:20, max:24, name:"A-RANK"},
+    {min:25, max:9999, name:"S-RANK"}
+  ];
+
+  const TITLES = [
+    {min:1, max:4, name:"Lazy Hunter"},
+    {min:5, max:9, name:"Disciplined Hunter"},
+    {min:10, max:14, name:"Math Slayer"},
+    {min:15, max:19, name:"Physics Conqueror"},
+    {min:20, max:24, name:"The Scholar"},
+    {min:25, max:9999, name:"Shadow Monarch"}
+  ];
+  function titleFor(level){
+    return (TITLES.find(t => level >= t.min && level <= t.max) || TITLES[TITLES.length-1]);
+  }
+
+  const CUTSCENES = {
+    10: {title:"AWAKENING", sub:"You have reached Level 10.", text:"Your journey has begun."},
+    25: {title:"ASCENSION", sub:"You have reached Level 25.", text:"Your potential is growing."},
+    50: {title:"REVELATION", sub:"You have reached Level 50.", text:"You are no longer an ordinary hunter."},
+    100:{title:"THE END. THE START.", sub:"You have reached Level 100.", text:"Continue. The strongest version of yourself is still ahead."}
+  };
+
+  const BUET_SUBJECTS = [
+    "Math 291 — Diff. Eq., Vector Calculus & Laplace",
+    "EEE 271 — Electrical Machines and Electronics",
+    "MME 295 — Engineering Materials II",
+    "CSE 295 — Computer Programming Techniques",
+    "ME 245 — Engineering Mechanics & Theory of Machines",
+    "EEE 272 — Electrical Machines Sessional",
+    "MME 296 — Engineering Materials Sessional",
+    "CSE 296 — Computer Programming Sessional",
+    "IPE 204 — Engineering Graphics & CAD Sessional"
+  ];
+
+  const HIDDEN_QUESTS = [
+    {id:"water", text:"Drink a full glass of water right now.", reward:"+10 Bonus EXP"},
+    {id:"sleep", text:"Sleep before midnight tonight.", reward:"+100 EXP tomorrow"},
+    {id:"read5", text:"Read 5 pages of any book.", reward:"Mystery wisdom unlocked"},
+    {id:"stretch", text:"Stand up and stretch for 60 seconds.", reward:"+10 Bonus EXP"},
+    {id:"walk", text:"Take a short walk outside today.", reward:"+15 Bonus EXP"},
+    {id:"noscreen", text:"Take a 10-minute break with no screens.", reward:"+10 Bonus EXP"},
+    {id:"plan", text:"Write down tomorrow's top 3 study tasks.", reward:"+20 Bonus EXP"},
+    {id:"tidy", text:"Tidy your study desk before your next session.", reward:"+10 Bonus EXP"}
+  ];
+
+  function rankFor(level){
+    const r = RANKS.find(r => level >= r.min && level <= r.max) || RANKS[RANKS.length-1];
+    return r;
+  }
+  function rankProgress(level){
+    const r = rankFor(level);
+    if(r.max >= 9999) return 100;
+    const span = r.max - r.min + 1;
+    const pos = level - r.min + 1;
+    return Math.round((pos/span)*100);
+  }
+  function baseMinutesForLevel(n){
+    return 20 + (n-1)*5;
+  }
+  function uid(){
+    return 't'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+  }
+  function fmtTime(sec){
+    const m = Math.floor(sec/60).toString().padStart(2,'0');
+    const s = Math.floor(sec%60).toString().padStart(2,'0');
+    return m+':'+s;
+  }
+  function pick(arr){ return arr[Math.floor(Math.random()*arr.length)]; }
+
+  const DAILY_GOAL_MINUTES = 180;
+
+  let state = {
+    player: {
+      name:"Hunter", totalMinutes:0, tasksDone:0, streak:0, lastStudyDate:null, bonusExp:0, lastWisdom:null,
+      dailyDate:null, dailyMinutes:0, penalties:0
+    },
+    levels: [ freshLevel(1) ],
+    currentLevelNumber: 1,
+    history: [],
+    semester: { cgpaTarget:3.90, cts:0, ctsTotal:8, assignments:0, assignmentsTotal:14, labReports:0, labReportsTotal:5 },
+    hiddenQuest: { date:null, questId:null, claimed:false },
+    notes: []
+  };
+  function ensureStateShape(){
+    if(!Array.isArray(state.history)) state.history = [];
+    if(!state.semester) state.semester = { cgpaTarget:3.90, cts:0, ctsTotal:8, assignments:0, assignmentsTotal:14, labReports:0, labReportsTotal:5 };
+    if(!state.hiddenQuest) state.hiddenQuest = { date:null, questId:null, claimed:false };
+    if(!Array.isArray(state.notes)) state.notes = [];
+    if(state.player.bonusExp === undefined) state.player.bonusExp = 0;
+    if(state.player.lastWisdom === undefined) state.player.lastWisdom = null;
+    if(state.player.dailyDate === undefined) state.player.dailyDate = null;
+    if(state.player.dailyMinutes === undefined) state.player.dailyMinutes = 0;
+    if(state.player.penalties === undefined) state.player.penalties = 0;
+  }
+
+  function freshLevel(n){
+    return {
+      id: 'lvl'+n,
+      number: n,
+      status: n===1 ? 'active' : 'locked',
+      baseMinutes: baseMinutesForLevel(n),
+      tasks: []
+    };
+  }
+
+  let saveTimer = null;
+  let syncReady = false; // only true once we've confirmed the real state from the server
+  function scheduleSave(){
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(saveState, 800);
+  }
+  async function saveState(){
+    if(!syncReady){
+      console.warn('System Sync: save skipped — no confirmed connection to your saved profile yet.');
+      return;
+    }
+    try{
+      await setDoc(docRef, state);
+      console.log("System Sync: Progress uploaded to the cloud.");
+    }catch(e){
+      console.error('System Error: Sync upload failed', e);
+      syncReady = false;
+    }
+  }
+  async function loadState(){
+    try{
+      const docSnap = await getDoc(docRef);
+      if(docSnap.exists()){
+        const parsed = docSnap.data();
+        if(parsed && parsed.player && parsed.levels){
+          state = parsed;
+          state.levels.forEach(lv=>{
+            lv.tasks.forEach(t=>{ t.running = false; delete t.endTimestamp; });
+          });
+          console.log("System Sync: Profile restored successfully.");
+        }
+        ensureStateShape();
+      } else {
+        console.log("Welcome Hunter: Initializing a fresh save slot.");
+      }
+      syncReady = true;
+    }catch(e){
+      console.error('System Error: Data retrieval failed — offline or unreachable. Saving is paused until reconnected.', e);
+      syncReady = false;
+    }
+  }
+
+  const runningIntervals = {};
+
+  function todayStr(){
+    return new Date().toISOString().slice(0,10);
+  }
+  function registerStudyDay(){
+    const today = todayStr();
+    if(state.player.lastStudyDate === today) return;
+    const y = new Date(); y.setDate(y.getDate()-1);
+    const yesterday = y.toISOString().slice(0,10);
+    if(state.player.lastStudyDate === yesterday){
+      state.player.streak += 1;
+    } else {
+      state.player.streak = 1;
+    }
+    state.player.lastStudyDate = today;
+  }
+
+  function demoteOneLevel(){
+    const cur = state.currentLevelNumber;
+    if(cur <= 1){
+      state.player.totalMinutes = Math.max(0, state.player.totalMinutes - 30);
+      return 'Level 1 cannot be demoted further, so 30 minutes were stripped from your recorded total instead.';
+    }
+    const newLevel = cur - 1;
+    const curLvl = state.levels.find(l=>l.number===cur);
+    if(curLvl){ curLvl.status = 'locked'; curLvl.tasks = []; }
+    const demoted = state.levels.find(l=>l.number===newLevel);
+    if(demoted){ demoted.status = 'active'; demoted.tasks = []; }
+    state.currentLevelNumber = newLevel;
+    return 'You have been demoted from Level '+cur+' back to Level '+newLevel+'. Both levels\' tasks were cleared — the gate must be cleared again.';
+  }
+
+  function checkDailyQuest(){
+    ensureStateShape();
+    const today = todayStr();
+    if(state.player.dailyDate === null){
+      state.player.dailyDate = today;
+      state.player.dailyMinutes = 0;
+      scheduleSave();
+      return;
+    }
+    if(state.player.dailyDate === today) return;
+
+    if(state.player.dailyMinutes < DAILY_GOAL_MINUTES){
+      state.player.penalties += 1;
+      state.player.streak = 0;
+      const detail = demoteOneLevel();
+      state.player.dailyDate = today;
+      state.player.dailyMinutes = 0;
+      scheduleSave();
+      showPenalty(detail);
+    } else {
+      state.player.dailyDate = today;
+      state.player.dailyMinutes = 0;
+      scheduleSave();
+    }
+  }
+
+  function showPenalty(detail){
+    document.getElementById('penMsg').textContent = 'The daily quest — '+DAILY_GOAL_MINUTES+' minutes of study — was not completed yesterday.';
+    document.getElementById('penDetail').textContent = detail;
+    document.getElementById('penOverlay').classList.add('show');
+    render();
+  }
+
+  /* ---------- Sound + notification when a timer finishes ---------- */
+  let audioCtx = null;
+  function unlockAudio(){
+    try{
+      if(!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if(audioCtx.state === 'suspended') audioCtx.resume();
+    }catch(e){ /* Web Audio not available */ }
+  }
+  function playCompletionSound(){
+    try{
+      if(!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if(audioCtx.state === 'suspended') audioCtx.resume();
+      const now = audioCtx.currentTime;
+      const freqs = [880, 1108, 1318];
+      freqs.forEach((f, i)=>{
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.value = f;
+        const start = now + i*0.18;
+        gain.gain.setValueAtTime(0, start);
+        gain.gain.linearRampToValueAtTime(0.32, start+0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, start+0.17);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(start);
+        osc.stop(start+0.18);
+      });
+    }catch(e){ console.error('System Error: could not play completion sound', e); }
+  }
+  function ensureNotificationPermission(){
+    try{
+      if('Notification' in window && Notification.permission === 'default'){
+        Notification.requestPermission().catch(()=>{});
+      }
+    }catch(e){ /* Notifications not available */ }
+  }
+  function notifyTaskComplete(task){
+    try{
+      if('Notification' in window && Notification.permission === 'granted' && document.visibilityState !== 'visible'){
+        new Notification('Session complete — THE SYSTEM', { body: task.subject+' ('+task.minutes+' min) is done.' });
+      }
+    }catch(e){ /* Notifications not available */ }
+  }
+
+  function completeTask(level, task){
+    task.completed = true;
+    task.running = false;
+    delete task.endTimestamp;
+    clearInterval(runningIntervals[task.id]);
+    delete runningIntervals[task.id];
+    playCompletionSound();
+    notifyTaskComplete(task);
+    state.player.totalMinutes += task.minutes;
+    state.player.tasksDone += 1;
+    ensureStateShape();
+    checkDailyQuest();
+    state.player.dailyMinutes += task.minutes;
+    registerStudyDay();
+    state.history.push({
+      id: uid(),
+      date: todayStr(),
+      subject: task.subject,
+      minutes: task.minutes,
+      level: level.number,
+      exp: Math.round(task.minutes*1.5)
+    });
+    scheduleSave();
+    render();
+    const completedMinutes = level.tasks.filter(t=>t.completed).reduce((sum,t)=>sum+t.minutes,0);
+    const allDone = level.tasks.length>0 && level.tasks.every(t=>t.completed) && completedMinutes >= level.baseMinutes;
+    if(allDone){
+      setTimeout(()=>levelUp(level), 400);
+    }
+  }
+
+  function levelUp(level){
+    level.status = 'completed';
+    const nextNum = level.number+1;
+    let next = state.levels.find(l=>l.number===nextNum);
+    if(!next){
+      next = freshLevel(nextNum);
+      state.levels.push(next);
+    }
+    next.status = 'active';
+    state.currentLevelNumber = nextNum;
+    scheduleSave();
+
+    const categories = ['knowledge','joke','gift','tip','quote'];
+    const cat = pick(categories);
+    const text = pick(REWARDS[cat]);
+    const tagNames = {knowledge:'Reward — knowledge', joke:'Reward — a laugh before the next gate', gift:'Reward — a gift from the System', tip:'Reward — productivity tip', quote:'Reward — motivational quote'};
+    document.getElementById('luRewardTag').textContent = tagNames[cat];
+    document.getElementById('luRewardText').textContent = text;
+    document.getElementById('luNewLevel').textContent = 'You have reached Level '+nextNum+'.';
+    state.player.lastWisdom = text;
+    document.getElementById('luOverlay').classList.add('show');
+
+    if(CUTSCENES[nextNum]){
+      const cs = CUTSCENES[nextNum];
+      setTimeout(()=>{
+        document.getElementById('csTitle').textContent = cs.title;
+        document.getElementById('csSub').textContent = cs.sub;
+        document.getElementById('csText').textContent = cs.text;
+        document.getElementById('csOverlay').classList.add('show');
+      }, 250);
+    }
+    render();
+  }
+
+  function tickTask(level, task){
+    if(!task.running || !task.endTimestamp) return;
+    const remaining = Math.max(0, Math.round((task.endTimestamp - Date.now())/1000));
+    task.remainingSec = remaining;
+    if(remaining <= 0){
+      completeTask(level, task);
+      return;
+    }
+    const el = document.getElementById('timer-'+task.id);
+    if(el) el.textContent = fmtTime(task.remainingSec);
+  }
+  function startTimer(level, task){
+    if(task.completed || task.running) return;
+    unlockAudio();
+    ensureNotificationPermission();
+    task.running = true;
+    task.endTimestamp = Date.now() + task.remainingSec*1000;
+    render();
+    runningIntervals[task.id] = setInterval(()=>tickTask(level, task), 1000);
+    scheduleSave();
+  }
+  function pauseTimer(task){
+    if(task.running && task.endTimestamp){
+      task.remainingSec = Math.max(0, Math.round((task.endTimestamp - Date.now())/1000));
+    }
+    task.running = false;
+    delete task.endTimestamp;
+    clearInterval(runningIntervals[task.id]);
+    delete runningIntervals[task.id];
+    scheduleSave();
+    render();
+  }
+  function resetTimer(task){
+    task.running = false;
+    delete task.endTimestamp;
+    clearInterval(runningIntervals[task.id]);
+    delete runningIntervals[task.id];
+    task.remainingSec = task.minutes*60;
+    scheduleSave();
+    render();
+  }
+  // Catches up any running timers the moment the tab regains focus, since
+  // background tabs get throttled and may not fire their interval on time.
+  function syncRunningTimers(){
+    let changed = false;
+    state.levels.forEach(level=>{
+      level.tasks.forEach(task=>{
+        if(task.running && task.endTimestamp){
+          const remaining = Math.max(0, Math.round((task.endTimestamp - Date.now())/1000));
+          task.remainingSec = remaining;
+          if(remaining <= 0){
+            completeTask(level, task);
+            changed = true;
+          }
+        }
+      });
+    });
+    if(!changed) render();
+  }
+  document.addEventListener('visibilitychange', ()=>{
+    if(document.visibilityState === 'visible'){
+      syncRunningTimers();
+    }
+  });
+  function deleteTask(level, task){
+    if(task.running){ clearInterval(runningIntervals[task.id]); delete runningIntervals[task.id]; }
+    level.tasks = level.tasks.filter(t=>t.id!==task.id);
+    scheduleSave();
+    render();
+  }
+  function addTask(level, subject, mins){
+    subject = (subject||'').trim();
+    mins = parseInt(mins,10);
+    if(!subject) return;
+    if(!mins || mins<1) mins = level.baseMinutes;
+    level.tasks.push({
+      id: uid(), subject, minutes: mins, remainingSec: mins*60,
+      completed:false, running:false
+    });
+    scheduleSave();
+    render();
+  }
+
+  let expandedLevel = null;
+
+  function levelStatusLabel(level){
+    if(level.status==='locked') return 'LOCKED';
+    if(level.status==='completed') return 'CLEARED';
+    const done = level.tasks.filter(t=>t.completed).length;
+    return done+' / '+level.tasks.length+' TASKS';
+  }
+
+  function render(){
+    document.getElementById('playerName').value = state.player.name;
+    const rank = rankFor(state.currentLevelNumber);
+    document.getElementById('rankBadge').textContent = rank.name;
+    document.getElementById('statLevel').textContent = state.currentLevelNumber;
+    document.getElementById('statMinutes').textContent = state.player.totalMinutes;
+    document.getElementById('statStreak').textContent = state.player.streak;
+    document.getElementById('statTasks').textContent = state.player.tasksDone;
+    document.getElementById('statBonusExp').textContent = state.player.bonusExp||0;
+    const prog = rankProgress(state.currentLevelNumber);
+    document.getElementById('xpFill').style.width = prog+'%';
+    document.getElementById('xpText').textContent = prog+'%';
+
+    ensureStateShape();
+    const dm = state.player.dailyMinutes;
+    const dailyPct = Math.min(100, Math.round((dm/DAILY_GOAL_MINUTES)*100));
+    document.getElementById('dailyFill').style.width = dailyPct+'%';
+    const badge = document.getElementById('dailyStatusBadge');
+    badge.textContent = dm+' / '+DAILY_GOAL_MINUTES+' min';
+    badge.className = 'daily-status '+(dm >= DAILY_GOAL_MINUTES ? 'cleared' : 'pending');
+    document.getElementById('dailySub').textContent = dm >= DAILY_GOAL_MINUTES
+      ? 'Quest cleared for today. Keep going if you want, but the penalty is off the table.'
+      : 'Miss this quest before the day resets and you\'ll be demoted a level.';
+
+    const container = document.getElementById('levelsContainer');
+    container.innerHTML = '';
+    const sorted = [...state.levels].sort((a,b)=>a.number-b.number);
+    sorted.forEach(level=>{
+      const card = document.createElement('div');
+      card.className = 'level-card '+level.status;
+
+      const head = document.createElement('div');
+      head.className = 'level-head';
+      const isOpen = expandedLevel === level.id;
+      head.innerHTML = `
+        <div class="level-num display">${level.number}</div>
+        <div class="level-info">
+          <div class="level-title display">Level ${level.number}</div>
+          <div class="level-sub">Study session length &middot; ${level.baseMinutes} min per task</div>
+        </div>
+        <div class="level-status-icon display">${levelStatusLabel(level)}</div>
+      `;
+      if(level.status !== 'locked'){
+        head.addEventListener('click', ()=>{
+          expandedLevel = isOpen ? null : level.id;
+          render();
+        });
+      }
+      card.appendChild(head);
+
+      if(level.status === 'locked'){
+        const msg = document.createElement('div');
+        msg.className = 'locked-msg';
+        msg.textContent = 'Clear Level '+(level.number-1)+' to unlock this gate.';
+        card.appendChild(msg);
+      } else if(isOpen){
+        const body = document.createElement('div');
+        body.className = 'level-body';
+
+        if(level.tasks.length === 0){
+          const hint = document.createElement('div');
+          hint.className = 'empty-hint';
+          hint.textContent = 'No tasks yet. Add a subject below to begin this level.';
+          body.appendChild(hint);
+        }
+
+        level.tasks.forEach(task=>{
+          const t = document.createElement('div');
+          t.className = 'task'+(task.completed?' done':'')+(task.running?' running':'');
+          const timerText = task.completed ? 'DONE' : fmtTime(task.remainingSec);
+          t.innerHTML = `
+            <div class="task-main">
+              <div class="task-subject display ${task.completed?'done-text':''}">${escapeHtml(task.subject)}</div>
+              <div class="task-dur">${task.minutes} min session</div>
+            </div>
+            <div class="task-timer display ${task.completed?'done-text':''}" id="timer-${task.id}">${timerText}</div>
+          `;
+          const controls = document.createElement('div');
+          controls.style.display='flex';
+          controls.style.gap='6px';
+          if(!task.completed){
+            const playBtn = document.createElement('button');
+            playBtn.className='icon-btn';
+            playBtn.title = task.running ? 'Pause' : 'Start';
+            playBtn.textContent = task.running ? '❙❙' : '▶';
+            playBtn.addEventListener('click', ()=>{
+              if(task.running) pauseTimer(task); else startTimer(level, task);
+            });
+            controls.appendChild(playBtn);
+
+            const resetBtn = document.createElement('button');
+            resetBtn.className='icon-btn';
+            resetBtn.title='Reset timer';
+            resetBtn.textContent='↺';
+            resetBtn.addEventListener('click', ()=>resetTimer(task));
+            controls.appendChild(resetBtn);
+          }
+          const delBtn = document.createElement('button');
+          delBtn.className='icon-btn danger';
+          delBtn.title='Remove task';
+          delBtn.textContent='✕';
+          delBtn.addEventListener('click', ()=>deleteTask(level, task));
+          controls.appendChild(delBtn);
+          t.appendChild(controls);
+          body.appendChild(t);
+        });
+
+        if(level.status === 'active'){
+          const addRow = document.createElement('div');
+          addRow.className = 'add-task-row';
+          addRow.innerHTML = `
+            <input type="text" name="subject" list="buetSubjects" placeholder="Subject, e.g. EEE 271" />
+            <input type="number" name="mins" placeholder="${level.baseMinutes}" min="1" />
+            <button class="btn">Add task</button>
+          `;
+          const subjInput = addRow.querySelector('input[name="subject"]');
+          const minsInput = addRow.querySelector('input[name="mins"]');
+          const addBtn = addRow.querySelector('button');
+          const submit = ()=>{ addTask(level, subjInput.value, minsInput.value); };
+          addBtn.addEventListener('click', submit);
+          subjInput.addEventListener('keydown', e=>{ if(e.key==='Enter') submit(); });
+          minsInput.addEventListener('keydown', e=>{ if(e.key==='Enter') submit(); });
+          body.appendChild(addRow);
+        }
+
+        card.appendChild(body);
+      }
+
+      container.appendChild(card);
+    });
+
+    renderExtraTabs();
+  }
+
+  function escapeHtml(s){
+    const d = document.createElement('div');
+    d.textContent = s;
+    return d.innerHTML;
+  }
+
+  /* ================= STATS / HEATMAP / SUBJECTS / SEMESTER / QUESTS ================= */
+
+  function subjectTotals(){
+    const map = {};
+    state.history.forEach(h=>{
+      if(!map[h.subject]) map[h.subject] = {minutes:0, exp:0, sessions:0};
+      map[h.subject].minutes += h.minutes;
+      map[h.subject].exp += h.exp;
+      map[h.subject].sessions += 1;
+    });
+    return map;
+  }
+
+  function subjectLevel(minutes){
+    // every 60 minutes of a subject = one mastery level, soft-capped visually at 10 bars
+    return Math.floor(minutes/60)+1;
+  }
+
+  function renderDashboard(){
+    const grid = document.getElementById('dashGrid');
+    if(!grid) return;
+    const hist = state.history;
+    const totalMinutes = state.player.totalMinutes;
+    const totalHours = (totalMinutes/60).toFixed(1);
+    const totalSessions = hist.length;
+    const avgSession = totalSessions ? Math.round(totalMinutes/totalSessions) : 0;
+    const longest = hist.reduce((m,h)=>Math.max(m,h.minutes),0);
+
+    // best month
+    const monthTotals = {};
+    hist.forEach(h=>{
+      const mk = h.date.slice(0,7);
+      monthTotals[mk] = (monthTotals[mk]||0)+h.minutes;
+    });
+    let bestMonth = '—', bestMonthMins = 0;
+    Object.entries(monthTotals).forEach(([mk,m])=>{
+      if(m>bestMonthMins){ bestMonthMins=m; bestMonth=mk; }
+    });
+    const bestMonthLabel = bestMonth==='—' ? '—' : new Date(bestMonth+'-02').toLocaleDateString(undefined,{month:'short',year:'numeric'});
+
+    // this week / this month
+    const now = new Date();
+    const startOfWeek = new Date(now); startOfWeek.setDate(now.getDate()-now.getDay()); startOfWeek.setHours(0,0,0,0);
+    const monthKey = now.toISOString().slice(0,7);
+    let weekMins=0, monthMins=0;
+    hist.forEach(h=>{
+      const d = new Date(h.date+'T00:00:00');
+      if(d >= startOfWeek) weekMins += h.minutes;
+      if(h.date.slice(0,7)===monthKey) monthMins += h.minutes;
+    });
+
+    // avg/day since first session
+    let avgPerDay = 0;
+    if(hist.length){
+      const dates = hist.map(h=>h.date).sort();
+      const first = new Date(dates[0]+'T00:00:00');
+      const days = Math.max(1, Math.round((now - first)/(1000*60*60*24))+1);
+      avgPerDay = Math.round(totalMinutes/days);
+    }
+
+    const cards = [
+      {num: totalHours, lbl:'Total hours'},
+      {num: totalSessions, lbl:'Total sessions'},
+      {num: bestMonthLabel, lbl:'Best month'},
+      {num: avgSession+'m', lbl:'Avg session'},
+      {num: longest+'m', lbl:'Longest session'},
+      {num: state.player.streak, lbl:'Day streak'},
+      {num: weekMins+'m', lbl:'This week'},
+      {num: monthMins+'m', lbl:'This month'},
+      {num: avgPerDay+'m', lbl:'Avg / day'},
+    ];
+    grid.innerHTML = cards.map(c=>`<div class="dash-card"><div class="dash-num display">${c.num}</div><div class="dash-lbl">${c.lbl}</div></div>`).join('');
+
+    renderHeatmap();
+    renderDashSubjectBars();
+    renderHistoryList();
+  }
+
+  function renderHeatmap(){
+    const el = document.getElementById('heatmap');
+    if(!el) return;
+    const totals = {};
+    state.history.forEach(h=>{ totals[h.date] = (totals[h.date]||0)+h.minutes; });
+
+    const days = 91; // ~13 weeks
+    const today = new Date(); today.setHours(0,0,0,0);
+    // align to start on a Sunday
+    const start = new Date(today);
+    start.setDate(start.getDate() - (days-1));
+    while(start.getDay() !== 0) start.setDate(start.getDate()-1);
+
+    let html = '';
+    const cursor = new Date(start);
+    while(cursor <= today){
+      const key = cursor.toISOString().slice(0,10);
+      const mins = totals[key] || 0;
+      let lvl = 0;
+      if(mins>0) lvl=1;
+      if(mins>=25) lvl=2;
+      if(mins>=60) lvl=3;
+      if(mins>=120) lvl=4;
+      html += `<div class="hm-cell" data-lvl="${lvl}" title="${key} — ${mins} min"></div>`;
+      cursor.setDate(cursor.getDate()+1);
+    }
+    el.innerHTML = html;
+  }
+
+  function renderDashSubjectBars(){
+    const el = document.getElementById('dashSubjectBars');
+    if(!el) return;
+    const totals = subjectTotals();
+    const entries = Object.entries(totals).sort((a,b)=>b[1].minutes-a[1].minutes);
+    if(!entries.length){
+      el.innerHTML = '<div class="empty-hint">No sessions logged yet. Complete a task to see your subject breakdown.</div>';
+      return;
+    }
+    const max = entries[0][1].minutes || 1;
+    el.innerHTML = entries.map(([name,d])=>`
+      <div class="bar-row">
+        <div class="bar-row-top"><span class="sname">${escapeHtml(name)}</span><span class="sval">${d.minutes} min &middot; ${d.sessions} sessions</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:${Math.round(d.minutes/max*100)}%"></div></div>
+      </div>
+    `).join('');
+  }
+
+  function renderHistoryList(){
+    const el = document.getElementById('historyList');
+    if(!el) return;
+    if(!state.history.length){
+      el.innerHTML = '<div class="empty-hint">Your completed sessions will appear here.</div>';
+      return;
+    }
+    const rows = [...state.history].sort((a,b)=> (a.date<b.date?1:a.date>b.date?-1:0)).slice(0,60);
+    el.innerHTML = rows.map(h=>`
+      <div class="hist-row">
+        <span class="hist-date">${h.date.slice(5)}</span>
+        <span class="hist-subj">${escapeHtml(h.subject)} <span style="color:var(--text-faint);font-weight:400;">Lv.${h.level}</span></span>
+        <span class="hist-mins display">${h.minutes}m</span>
+      </div>
+    `).join('');
+  }
+
+  function renderSubjectMastery(){
+    const el = document.getElementById('subjectMastery');
+    if(!el) return;
+    const totals = subjectTotals();
+    const knownNames = new Set(Object.keys(totals));
+    BUET_SUBJECTS.forEach(s=>knownNames.add(s));
+    const names = [...knownNames].sort((a,b)=>{
+      const ma = totals[a]?.minutes||0, mb = totals[b]?.minutes||0;
+      return mb-ma;
+    });
+    el.innerHTML = names.map(name=>{
+      const d = totals[name] || {minutes:0};
+      const lvl = subjectLevel(d.minutes);
+      const intoLevel = d.minutes % 60;
+      const pct = Math.round(intoLevel/60*100);
+      return `
+        <div class="bar-row">
+          <div class="bar-row-top"><span class="sname">${escapeHtml(name)}</span><span class="sval">Level ${lvl} &middot; ${d.minutes} min</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function renderSemesterCard(){
+    const el = document.getElementById('semesterCard');
+    if(!el) return;
+    const s = state.semester;
+    const totalDone = s.cts + s.assignments + s.labReports;
+    const totalAll = s.ctsTotal + s.assignmentsTotal + s.labReportsTotal;
+    const pct = totalAll ? Math.round(totalDone/totalAll*100) : 0;
+    el.innerHTML = `
+      <div class="sem-row">
+        <label>CGPA target</label>
+        <div class="sem-inputs"><input type="number" step="0.01" min="0" max="4" id="semCgpa" class="wide" value="${s.cgpaTarget}"></div>
+      </div>
+      <div class="sem-row">
+        <label>CTs completed</label>
+        <div class="sem-inputs"><input type="number" min="0" id="semCts" value="${s.cts}"><span>/</span><input type="number" min="0" id="semCtsTotal" value="${s.ctsTotal}"></div>
+      </div>
+      <div class="sem-row">
+        <label>Assignments</label>
+        <div class="sem-inputs"><input type="number" min="0" id="semAsg" value="${s.assignments}"><span>/</span><input type="number" min="0" id="semAsgTotal" value="${s.assignmentsTotal}"></div>
+      </div>
+      <div class="sem-row">
+        <label>Lab reports</label>
+        <div class="sem-inputs"><input type="number" min="0" id="semLab" value="${s.labReports}"><span>/</span><input type="number" min="0" id="semLabTotal" value="${s.labReportsTotal}"></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-row-top"><span class="sname">Semester progress</span><span class="sval">${pct}%</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
+      </div>
+    `;
+    const bind = (id, key, isFloat)=>{
+      document.getElementById(id).addEventListener('change', e=>{
+        const v = isFloat ? parseFloat(e.target.value) : parseInt(e.target.value,10);
+        s[key] = isNaN(v) ? 0 : v;
+        scheduleSave();
+        renderSemesterCard();
+      });
+    };
+    bind('semCgpa','cgpaTarget',true);
+    bind('semCts','cts',false);
+    bind('semCtsTotal','ctsTotal',false);
+    bind('semAsg','assignments',false);
+    bind('semAsgTotal','assignmentsTotal',false);
+    bind('semLab','labReports',false);
+    bind('semLabTotal','labReportsTotal',false);
+  }
+
+  function pickHiddenQuestForToday(){
+    const today = todayStr();
+    if(state.hiddenQuest.date !== today){
+      const q = pick(HIDDEN_QUESTS);
+      state.hiddenQuest = { date: today, questId: q.id, claimed:false };
+      scheduleSave();
+    }
+  }
+
+  function renderHiddenQuest(){
+    const el = document.getElementById('hiddenQuestArea');
+    if(!el) return;
+    pickHiddenQuestForToday();
+    const q = HIDDEN_QUESTS.find(h=>h.id===state.hiddenQuest.questId) || HIDDEN_QUESTS[0];
+    if(state.hiddenQuest.claimed){
+      el.innerHTML = `
+        <div class="quest-card">
+          <div class="quest-eyebrow">Hidden quest &middot; today</div>
+          <div class="quest-text">${escapeHtml(q.text)}</div>
+          <div class="quest-done-msg">✓ Claimed — ${escapeHtml(q.reward)}</div>
+        </div>
+      `;
+      return;
+    }
+    el.innerHTML = `
+      <div class="quest-card">
+        <div class="quest-eyebrow">Hidden quest &middot; today</div>
+        <div class="quest-text">${escapeHtml(q.text)}</div>
+        <div class="quest-reward">Reward: ${escapeHtml(q.reward)}</div>
+        <button class="btn ghost" id="claimQuestBtn">Mark complete</button>
+      </div>
+    `;
+    document.getElementById('claimQuestBtn').addEventListener('click', ()=>{
+      state.hiddenQuest.claimed = true;
+      state.player.bonusExp = (state.player.bonusExp||0) + 10;
+      scheduleSave();
+      renderHiddenQuest();
+    });
+  }
+
+  function renderTitleLadder(){
+    const el = document.getElementById('titleLadder');
+    if(!el) return;
+    const curLevel = state.currentLevelNumber;
+    const curTitle = titleFor(curLevel).name;
+    el.innerHTML = TITLES.map(t=>{
+      const reached = curLevel >= t.min;
+      const isCurrent = t.name === curTitle;
+      return `
+        <div class="title-step ${reached?'reached':''} ${isCurrent?'current':''}">
+          <div class="title-step-dot"></div>
+          <div class="title-step-name display">${t.name}</div>
+          <div class="title-step-req">Lv.${t.min}+</div>
+        </div>
+      `;
+    }).join('');
+    document.getElementById('titleBadge').textContent = curTitle;
+    const wisdomEl = document.getElementById('wisdomText');
+    if(wisdomEl) wisdomEl.textContent = state.player.lastWisdom || 'Complete a level to receive wisdom from the System.';
+  }
+
+  function addNote(text){
+    text = (text||'').trim();
+    if(!text) return;
+    const now = new Date();
+    state.notes.push({
+      id: uid(),
+      date: todayStr(),
+      time: now.toTimeString().slice(0,5),
+      text
+    });
+    scheduleSave();
+    renderNotepad();
+  }
+  function deleteNote(id){
+    state.notes = state.notes.filter(n=>n.id!==id);
+    scheduleSave();
+    renderNotepad();
+  }
+  function renderNotepad(){
+    ensureStateShape();
+    const el = document.getElementById('notesList');
+    if(!el) return;
+    if(!state.notes.length){
+      el.innerHTML = '<div class="empty-hint">No notes yet. Write down what\'s on your mind above.</div>';
+      return;
+    }
+    const rows = [...state.notes].sort((a,b)=>{
+      const ak = a.date+a.time, bk = b.date+b.time;
+      return ak<bk ? 1 : ak>bk ? -1 : 0;
+    });
+    el.innerHTML = rows.map(n=>`
+      <div class="note-card" data-id="${n.id}">
+        <div class="note-meta">${n.date} &middot; ${n.time}</div>
+        <div class="note-text">${escapeHtml(n.text)}</div>
+      </div>
+    `).join('');
+    el.querySelectorAll('.note-card').forEach(card=>{
+      const delBtn = document.createElement('button');
+      delBtn.className = 'icon-btn danger note-del';
+      delBtn.title = 'Delete note';
+      delBtn.textContent = '✕';
+      delBtn.addEventListener('click', ()=>deleteNote(card.dataset.id));
+      card.appendChild(delBtn);
+    });
+  }
+
+  function renderExtraTabs(){
+    renderDashboard();
+    renderSubjectMastery();
+    renderSemesterCard();
+    renderHiddenQuest();
+    renderTitleLadder();
+    renderNotepad();
+  }
+
+  document.getElementById('playerName').addEventListener('input', (e)=>{
+    state.player.name = e.target.value || 'Hunter';
+    scheduleSave();
+  });
+
+  document.getElementById('luCloseBtn').addEventListener('click', ()=>{
+    document.getElementById('luOverlay').classList.remove('show');
+  });
+
+  document.getElementById('csCloseBtn').addEventListener('click', ()=>{
+    document.getElementById('csOverlay').classList.remove('show');
+  });
+
+  document.getElementById('penCloseBtn').addEventListener('click', ()=>{
+    document.getElementById('penOverlay').classList.remove('show');
+  });
+
+  document.getElementById('saveNoteBtn').addEventListener('click', ()=>{
+    const ta = document.getElementById('noteInput');
+    addNote(ta.value);
+    ta.value = '';
+    ta.focus();
+  });
+  document.getElementById('noteInput').addEventListener('keydown', (e)=>{
+    if((e.ctrlKey || e.metaKey) && e.key === 'Enter'){
+      e.preventDefault();
+      document.getElementById('saveNoteBtn').click();
+    }
+  });
+
+  document.getElementById('tabNav').addEventListener('click', (e)=>{
+    const btn = e.target.closest('.tab-btn');
+    if(!btn) return;
+    const tab = btn.dataset.tab;
+    document.querySelectorAll('.tab-btn').forEach(b=>b.classList.toggle('active', b===btn));
+    document.querySelectorAll('.tab-panel').forEach(p=>p.classList.toggle('active', p.id==='panel-'+tab));
+  });
+
+  document.getElementById('resetBtn').addEventListener('click', async ()=>{
+    if(!confirm('This will permanently erase your player data, levels and rewards. Continue?')) return;
+    Object.values(runningIntervals).forEach(clearInterval);
+    state = {
+      player: {
+        name:"Hunter", totalMinutes:0, tasksDone:0, streak:0, lastStudyDate:null, bonusExp:0, lastWisdom:null,
+        dailyDate:null, dailyMinutes:0, penalties:0
+      },
+      levels: [ freshLevel(1) ],
+      currentLevelNumber: 1,
+      history: [],
+      semester: { cgpaTarget:3.90, cts:0, ctsTotal:8, assignments:0, assignmentsTotal:14, labReports:0, labReportsTotal:5 },
+      hiddenQuest: { date:null, questId:null, claimed:false },
+      notes: []
+    };
+    expandedLevel = null;
+    await saveState();
+    render();
+  });
+
+  (async function init(){
+    await requireLogin();
+    await loadState();
+    ensureStateShape();
+    if(!state.levels.find(l=>l.status==='active')){
+      const cur = state.levels.find(l=>l.number===state.currentLevelNumber);
+      if(cur) cur.status = 'active';
+    }
+    expandedLevel = (state.levels.find(l=>l.status==='active')||{}).id || null;
+    checkDailyQuest();
+    render();
+    setInterval(checkDailyQuest, 60000);
+
+    const welcomeOverlay = document.getElementById('welcomeOverlay');
+    const welcomeName = document.getElementById('welcomeName');
+    if(welcomeName) welcomeName.textContent = state.player.name || 'Hunter';
+    const dismissWelcome = ()=>{
+      if(!welcomeOverlay) return;
+      welcomeOverlay.classList.add('hide');
+      welcomeOverlay.removeEventListener('click', dismissWelcome);
+    };
+    if(welcomeOverlay){
+      welcomeOverlay.addEventListener('click', dismissWelcome);
+      setTimeout(dismissWelcome, 3400);
+    }
+  })();
+
+  window.addEventListener('online', async ()=>{
+    if(syncReady) return; // already synced with the server, nothing to recover
+    console.log('System Sync: connection restored — reloading your saved profile...');
+    await loadState();
+    if(syncReady){
+      ensureStateShape();
+      if(!state.levels.find(l=>l.status==='active')){
+        const cur = state.levels.find(l=>l.number===state.currentLevelNumber);
+        if(cur) cur.status = 'active';
+      }
+      if(!state.levels.find(l=>l.id===expandedLevel)){
+        expandedLevel = (state.levels.find(l=>l.status==='active')||{}).id || null;
+      }
+      checkDailyQuest();
+      render();
+    }
+  });
+})();
+})();
+if ("serviceWorker" in navigator) {
+
+    navigator.serviceWorker
+        .register("service-worker.js")
+        .then(() => console.log("Service Worker Registered"))
+        .catch(error => console.log(error));
+
+}
+</script>
+  <script src="js/extras.js"></script>
+</body>
+</html>
