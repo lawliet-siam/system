@@ -12,7 +12,8 @@ const allFiles=async()=>(await op('readonly',s=>s.getAll())).filter(f=>f.owner==
 async function initLib(){
   $('pdfUpload').onchange=async e=>{
     for(const f of e.target.files){
-      await op('readwrite',s=>s.put({id:'f'+Date.now()+Math.random().toString(36).slice(2,6),owner:uid,name:f.name,data:await f.arrayBuffer(),ann:{}}));
+      const data=await f.arrayBuffer();
+      await op('readwrite',s=>s.put({id:'f'+Date.now()+Math.random().toString(36).slice(2,6),owner:uid,name:f.name,data,ann:{}}));
     }
     e.target.value='';listFiles();
   };
