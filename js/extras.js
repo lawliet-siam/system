@@ -40,10 +40,15 @@ async function listFiles(){
 let rec,pdf,pg=1,ann={},tool='pen',pendingImg=null,cur=null,pc,ov,imgCache={};
 const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255);
 async function openPdf(id){
-  rec=(await allFiles()).find(f=>f.id===id);
-  pdf=await pdfjsLib.getDocument({data:rec.data.slice(0)}).promise;
-  ann=rec.ann||{};pg=1;$('pdfView').style.display='flex';
-  pc=$('pdfCanvas');ov=$('pdfOverlay');bindDraw();show();
+  try{
+    if(typeof pdfjsLib==='undefined')throw new Error('pdf.js did not load (check internet / script lines in index.html)');
+    rec=(await allFiles()).find(f=>f.id===id);
+    pdf=await pdfjsLib.getDocument({data:new Uint8Array(rec.data.slice(0))}).promise;
+    ann=rec.ann||{};pg=1;
+    for(const i of ['pdfView','pdfCanvas','pdfOverlay','pgInfo','pgPrev','pgNext','pdfUndo','pdfSave','pdfClose','pdfColor','pdfImgIn'])if(!$(i))throw new Error('Missing element in index.html: '+i);
+    $('pdfView').style.display='flex';
+    pc=$('pdfCanvas');ov=$('pdfOverlay');bindDraw();await show();
+  }catch(e){console.error(e);alert('Cannot open PDF: '+e.message);}
 }
 async function show(){
   const p=await pdf.getPage(pg),vp=p.getViewport({scale:Math.min(2,(window.innerWidth-20)/p.getViewport({scale:1}).width*1.5)});
