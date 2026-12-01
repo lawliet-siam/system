@@ -1,4 +1,6 @@
 (()=>{
+const SHARED_KEY='AIzaSyAJHDnt2OhGkcGzisPyp9ZCl2zwCFtEcZ8';// Paste your YouTube API key between the quotes. Then nobody needs to type a key.
+const SHARED_KEY='';
 let uid=null;
 window.addEventListener('hunter-login',e=>{ if(!uid){uid=e.detail;initLib();initYT();} });
 const $=id=>document.getElementById(id);
@@ -100,13 +102,13 @@ async function savePdf(){
 /* ---------- SAFE YOUTUBE ---------- */
 let player=null;
 function initYT(){
-  const k=$('ytKey');k.value=localStorage.getItem('yt_key_'+uid)||'';
+  const k=$('ytKey');k.value=localStorage.getItem('yt_key_'+uid)||'';if(SHARED_KEY)k.parentNode.style.display='none';
   k.onchange=()=>localStorage.setItem('yt_key_'+uid,k.value.trim());
   $('ytGo').onclick=search;$('ytQ').onkeydown=e=>{if(e.key==='Enter')search();};
   const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';document.head.appendChild(s);
 }
 async function search(){
-  const key=$('ytKey').value.trim(),q=$('ytQ').value.trim(),out=$('ytResults');
+  const key=SHARED_KEY||$('ytKey').value.trim(),q=$('ytQ').value.trim(),out=$('ytResults');
   if(!key){out.innerHTML='<div class="empty-hint">Paste your YouTube API key first.</div>';return;}
   if(!q)return;out.innerHTML='<div class="empty-hint">Searching...</div>';
   try{
