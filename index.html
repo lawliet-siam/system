@@ -1832,33 +1832,41 @@ function requireLogin(){
     await saveState();
     render();
   });
+ 
+  // Welcome screen runs independently of Firebase login
+const welcomeOverlay = document.getElementById('welcomeOverlay');
+const welcomeName = document.getElementById('welcomeName');
 
-  (async function init(){
-    await requireLogin();
-    await loadState();
-    ensureStateShape();
-    if(!state.levels.find(l=>l.status==='active')){
-      const cur = state.levels.find(l=>l.number===state.currentLevelNumber);
-      if(cur) cur.status = 'active';
-    }
-    expandedLevel = (state.levels.find(l=>l.status==='active')||{}).id || null;
-    checkDailyQuest();
-    render();
-    setInterval(checkDailyQuest, 60000);
+const dismissWelcome = () => {
+  if (!welcomeOverlay) return;
+  welcomeOverlay.classList.add('hide');
+  welcomeOverlay.removeEventListener('click', dismissWelcome);
+};
 
-    const welcomeOverlay = document.getElementById('welcomeOverlay');
-    const welcomeName = document.getElementById('welcomeName');
-    if(welcomeName) welcomeName.textContent = state.player.name || 'Hunter';
-    const dismissWelcome = ()=>{
-      if(!welcomeOverlay) return;
-      welcomeOverlay.classList.add('hide');
-      welcomeOverlay.removeEventListener('click', dismissWelcome);
-    };
-    if(welcomeOverlay){
-      welcomeOverlay.addEventListener('click', dismissWelcome);
-      setTimeout(dismissWelcome, 3400);
-    }
-  })();
+if (welcomeOverlay) {
+  welcomeOverlay.addEventListener('click', dismissWelcome);
+  setTimeout(dismissWelcome, 3400);
+}
+
+// Main initialization
+(async function init(){
+  await requireLogin();
+  await loadState();
+  ensureStateShape();
+
+  if(!state.levels.find(l=>l.status==='active')){
+    const cur = state.levels.find(l=>l.number===state.currentLevelNumber);
+    if(cur) cur.status = 'active';
+  }
+
+  expandedLevel = (state.levels.find(l=>l.status==='active')||{}).id || null;
+
+  if(welcomeName) welcomeName.textContent = state.player.name || 'Hunter';
+
+  checkDailyQuest();
+  render();
+  setInterval(checkDailyQuest, 60000);
+})();
 
   window.addEventListener('online', async ()=>{
     if(syncReady) return; // already synced with the server, nothing to recover
