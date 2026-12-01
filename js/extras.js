@@ -1,6 +1,6 @@
 (()=>{
-const SHARED_KEY='AIzaSyAJHDnt2OhGkcGzisPyp9ZCl2zwCFtEcZ8';// Paste your YouTube API key between the quotes. Then nobody needs to type a key.
-const SHARED_KEY='';
+// Paste your YouTube API key between the quotes. Then nobody needs to type a key.
+const SHARED_KEY='AIzaSyAJHDnt2OhGkcGzisPyp9ZCl2zwCFtEcZ8';
 let uid=null;
 window.addEventListener('hunter-login',e=>{ if(!uid){uid=e.detail;initLib();initYT();} });
 const $=id=>document.getElementById(id);
