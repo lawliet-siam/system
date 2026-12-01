@@ -1,4 +1,4 @@
-const CACHE_NAME = "system-v4";   // increase this number after every update
+const CACHE_NAME = "system-v5";   // increase this number after every update
 
 const FILES = [
   "./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png",
