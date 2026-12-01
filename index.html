@@ -729,8 +729,23 @@
   </div>
 </div>
 
+
+<!-- PENALTY OVERLAY -->
 <div class="overlay" id="penOverlay">
-  <div class="overlay" id="authOverlay" style="z-index:300;">
+  <div class="lu-card" style="border-color:var(--danger);">
+    <div class="lu-eyebrow">System notice</div>
+    <div class="lu-title display" style="color:var(--danger);">PENALTY</div>
+    <div class="lu-newlevel" id="penMsg">The daily quest was not completed.</div>
+    <div class="lu-reward-box">
+      <div class="lu-reward-tag" style="color:var(--danger);">Consequence</div>
+      <div class="lu-reward-text" id="penDetail"></div>
+    </div>
+    <button class="btn" id="penCloseBtn" style="background:var(--danger);">Accept</button>
+  </div>
+</div>
+
+<!-- PLAYER LOGIN OVERLAY (SEPARATE) -->
+<div class="overlay" id="authOverlay" style="z-index:300;">
   <div class="lu-card">
     <div class="lu-eyebrow">System notice</div>
     <div class="lu-title display" style="font-size:30px;">PLAYER LOGIN</div>
@@ -741,37 +756,6 @@
     <div class="lu-newlevel" id="authMsg" style="color:var(--danger);margin-top:10px"></div>
     <button class="btn" id="authLogin">Log in</button>
     <button class="btn ghost" id="authReg">Create account</button>
-  </div>
-</div>
-<div id="pdfView" style="display:none;position:fixed;inset:0;z-index:150;background:#0a0a14;flex-direction:column">
-  <div style="display:flex;gap:6px;flex-wrap:wrap;padding:8px;border-bottom:1px solid var(--border)">
-    <button class="btn" data-tool="pen">Pen</button>
-    <button class="btn ghost" data-tool="hl">Highlight</button>
-    <button class="btn ghost" data-tool="text">Text</button>
-    <button class="btn ghost" data-tool="img">Image</button>
-    <input type="color" id="pdfColor" value="#ff3b3b" style="width:36px;height:34px;border:none;background:none">
-    <button class="btn ghost" id="pdfUndo">Undo</button>
-    <button class="btn ghost" id="pgPrev">&lt;</button><span id="pgInfo" style="align-self:center;font-size:13px"></span><button class="btn ghost" id="pgNext">&gt;</button>
-    <button class="btn" id="pdfSave">Download edited PDF</button>
-    <button class="btn ghost" id="pdfClose">Close</button>
-    <input type="file" id="pdfImgIn" accept="image/*" hidden>
-  </div>
-  <div style="flex:1;overflow:auto;display:flex;justify-content:center;padding:10px">
-    <div style="position:relative;height:max-content">
-      <canvas id="pdfCanvas"></canvas>
-      <canvas id="pdfOverlay" style="position:absolute;left:0;top:0;touch-action:none"></canvas>
-    </div>
-  </div>
-</div>
-  <div class="lu-card" style="border-color:var(--danger);">
-    <div class="lu-eyebrow">System notice</div>
-    <div class="lu-title display" style="color:var(--danger);text-shadow:0 0 24px rgba(255,93,108,0.5);">PENALTY</div>
-    <div class="lu-newlevel" id="penMsg">The daily quest was not completed.</div>
-    <div class="lu-reward-box">
-      <div class="lu-reward-tag" style="color:var(--danger);">Consequence</div>
-      <div class="lu-reward-text" id="penDetail"></div>
-    </div>
-    <button class="btn" id="penCloseBtn" style="background:var(--danger);">Accept</button>
   </div>
 </div>
 
